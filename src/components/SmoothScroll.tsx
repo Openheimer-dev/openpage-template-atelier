@@ -3,7 +3,9 @@
 import { useEffect, useRef } from 'react';
 import type Lenis from 'lenis';
 
-const NAV_OFFSET = -76;
+// As seções já têm `scroll-margin-top` de 76px (altura da navbar); o Lenis
+// respeita esse valor automaticamente, então não somamos offset extra.
+const NAV_OFFSET = 0;
 
 /**
  * Rolagem suave (Lenis) + sincronização do ScrollTrigger, somente em desktop

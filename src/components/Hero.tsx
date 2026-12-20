@@ -48,7 +48,10 @@ export default function Hero({ product }: HeroProps) {
   const firstFrame = frames[0]!;
 
   return (
-    <section id="inicio" className="relative isolate scroll-mt-24 border-b border-et-line bg-et-bg">
+    <section
+      id="inicio"
+      className="relative isolate scroll-mt-[76px] border-b border-et-line bg-et-bg"
+    >
       {/* Pré-carrega só a imagem de capa (mini no mobile, completa no desktop) */}
       <link
         rel="preload"

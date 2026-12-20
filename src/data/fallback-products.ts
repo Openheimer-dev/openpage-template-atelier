@@ -28,7 +28,8 @@ const POLO_IMAGES: ProductImage[] = [
   },
   {
     url: '/products/polo-open-knit-bege-areia/polo-open-knit-bege-areia-03-detalhes.webp',
-    thumbUrl: '/products/polo-open-knit-bege-areia/polo-open-knit-bege-areia-03-detalhes-thumb.webp',
+    thumbUrl:
+      '/products/polo-open-knit-bege-areia/polo-open-knit-bege-areia-03-detalhes-thumb.webp',
     alt: 'Ficha da Polo Open Knit Bege Areia: malha vazada, elegante casual',
   },
 ];

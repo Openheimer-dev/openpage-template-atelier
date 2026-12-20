@@ -10,7 +10,7 @@ Site oficial da **Eliana Tricot**, malharia em Monte Sião (MG). Catálogo de pe
 - Hero em Canvas 2D + SVG (sem Three.js): trama viva que deforma perto do cursor, fio bege desenhando a silhueta do polo, peça com tilt/giro pinado, título em máscara, marquee e preloader curto
 - Neon Postgres via `@neondatabase/serverless` (HTTP) no site; `psycopg` no painel local
 - Cloudflare Workers via `@opennextjs/cloudflare`
-- Fontes Cormorant Garamond e Inter via `next/font/google`
+- Fontes: Cormorant Garamond via `next/font/google` (títulos) e pilha de fontes do sistema para o texto
 
 ## Estrutura
 
@@ -21,7 +21,7 @@ db/
   seed.sql                                    # catálogo inicial (Polo Open Knit — Bege Areia + 6 fotos)
 public/
   brand/logo-bege-1056.png                    # única logo (bege #DEC8A5, 1056×1056, fundo transparente)
-  products/polo-open-knit-bege-areia/         # 6 fotos WebP da Polo Open Knit
+  products/polo-open-knit-bege-areia/         # 6 fotos WebP + 6 miniaturas 480px da Polo Open Knit
   og-image.png                                # 1200×630, fundo #FBF8F3, logo bege + nome
   favicon.ico, favicon-*.png, icon-*.png, apple-touch-icon.png, site.webmanifest, _headers
 src/
@@ -115,6 +115,6 @@ As fotos ficam em `public/products/<slug>/` e viajam com o deploy, o que mantém
 
 - Dados do negócio: `src/config/site.ts` é a única fonte de verdade (endereço, telefone, WhatsApp, mapa, Instagram `@eliana_malhas`).
 - Logo: apenas `public/brand/logo-bege-1056.png` (bege `#DEC8A5`, PNG transparente), usada de forma decorativa (`alt=""`, `aria-hidden`) ao lado do nome em serifa; sem filtros CSS, sem variantes escuras/coloridas. Favicons e `og-image.png` foram gerados a partir dela.
-- Fotos: `public/products/<slug>/` em WebP, cadastradas em `product_images` com ordem, `alt` e (opcional) miniatura. A capa é a primeira foto (4:5).
-- A Polo Open Knit — Bege Areia tem 6 fotos e descrição baseada apenas no material da marca: malha vazada (open knit), gola polo, decote V, manga curta, punhos e barra canelados, proposta elegante-casual. Preço, composição e tamanhos ficam como “Consulte” até a cliente informar.
+- Fotos: `public/products/<slug>/` em WebP, cadastradas em `product_images` com ordem, `alt` e miniatura 480px (`*-thumb.webp`, usada no celular e nos cards). A capa é a primeira foto (4:5).
+- A Polo Open Knit — Bege Areia tem 6 fotos (e 6 miniaturas) e descrição baseada apenas no material da marca: malha vazada (open knit), gola polo, decote V, manga curta, punhos e barra canelados, proposta elegante-casual. Preço, composição e tamanhos ficam como “Consulte” até a cliente informar.
 - Links de compra são cadastrados em `product_links` e exibidos como “Comprar no TikTok Shop”, “Comprar na Shopee” e, como secundário, “Tirar dúvidas” no WhatsApp. Sem link válido, o botão correspondente não aparece; sem nenhum marketplace, fica apenas o WhatsApp.

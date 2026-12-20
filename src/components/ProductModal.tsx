@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ChevronLeft, ChevronRight, MessageCircle, X, ZoomIn } from './Icons';
 import type { Product } from '@/types';
@@ -36,6 +37,10 @@ function ProductModalDialog({ product, onClose }: { product: Product; onClose: (
   });
   const lastTapRef = useRef(0);
   const onCloseRef = useRef(onClose);
+  // Ignora atualizações intermediárias do IntersectionObserver enquanto uma
+  // rolagem programática (setas/miniaturas) atravessa slides até o destino.
+  const programmaticTargetRef = useRef<number | null>(null);
+  const programmaticTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [current, setCurrent] = useState(0);
   const [selectedColor, setSelectedColor] = useState<string | null>(
@@ -198,6 +203,11 @@ function ProductModalDialog({ product, onClose }: { product: Product; onClose: (
     (index: number) => {
       if (total === 0) return;
       const next = ((index % total) + total) % total;
+      programmaticTargetRef.current = next;
+      if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current);
+      programmaticTimerRef.current = setTimeout(() => {
+        if (programmaticTargetRef.current === next) programmaticTargetRef.current = null;
+      }, 900);
       const track = trackRef.current;
       if (track) {
         track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
@@ -205,6 +215,13 @@ function ProductModalDialog({ product, onClose }: { product: Product; onClose: (
       setCurrent(next);
     },
     [total],
+  );
+
+  useEffect(
+    () => () => {
+      if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current);
+    },
+    [],
   );
 
   // Sincroniza índice com o scroll-snap via IntersectionObserver.
@@ -223,10 +240,15 @@ function ProductModalDialog({ product, onClose }: { product: Product; onClose: (
             best = entry;
           }
         }
-        if (best) {
-          const value = Number((best.target as HTMLElement).dataset.index);
-          if (!Number.isNaN(value)) setCurrent(value);
+        if (!best) return;
+        const value = Number((best.target as HTMLElement).dataset.index);
+        if (Number.isNaN(value)) return;
+        const pendingTarget = programmaticTargetRef.current;
+        if (pendingTarget !== null) {
+          if (value === pendingTarget) programmaticTargetRef.current = null;
+          return;
         }
+        setCurrent(value);
       },
       { root: track, threshold: [0.55, 0.75, 1] },
     );
@@ -261,6 +283,7 @@ function ProductModalDialog({ product, onClose }: { product: Product; onClose: (
 
   // Arraste com mouse no carrossel (touch usa scroll nativo + snap).
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    programmaticTargetRef.current = null;
     if (event.pointerType === 'touch') return;
     if (event.button !== 0) return;
     const track = trackRef.current;
@@ -367,7 +390,9 @@ function ProductModalDialog({ product, onClose }: { product: Product; onClose: (
   const whatsappUrl = productWhatsAppUrl(product, { color: selectedColor, size: selectedSize });
   const showCarousel = total > 1;
 
-  return (
+  // Portal para o body: evita que o `content-visibility` das seções (mobile)
+  // vire containing block do modal `fixed` e garanta o empilhamento acima da navbar.
+  return createPortal(
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6">
       <div
         ref={overlayRef}
@@ -699,6 +724,7 @@ function ProductModalDialog({ product, onClose }: { product: Product; onClose: (
           </p>
         </div>
       ) : null}
-    </div>
+    </div>,
+    document.body,
   );
 }

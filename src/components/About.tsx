@@ -4,7 +4,7 @@ export default function About() {
   return (
     <section
       id="sobre"
-      className="scroll-mt-24 border-t border-et-line bg-et-surface py-20 md:py-28"
+      className="scroll-mt-[76px] border-t border-et-line bg-et-surface py-20 md:py-28"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 md:grid-cols-12 md:gap-12 md:px-8">
         <div className="md:col-span-5" data-reveal-lines>

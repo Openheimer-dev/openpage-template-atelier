@@ -25,7 +25,10 @@ const careSteps = [
 
 export default function CareGuide() {
   return (
-    <section id="cuidados" className="scroll-mt-24 border-t border-et-line bg-et-bg py-20 md:py-28">
+    <section
+      id="cuidados"
+      className="scroll-mt-[76px] border-t border-et-line bg-et-bg py-20 md:py-28"
+    >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div
           className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"

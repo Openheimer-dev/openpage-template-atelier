@@ -7,7 +7,7 @@ export default function ContactSection() {
   return (
     <section
       id="contato"
-      className="scroll-mt-24 border-t border-et-line bg-et-surface py-20 md:py-28"
+      className="scroll-mt-[76px] border-t border-et-line bg-et-surface py-20 md:py-28"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
